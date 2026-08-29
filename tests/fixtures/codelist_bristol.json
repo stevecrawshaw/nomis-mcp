@@ -1,0 +1,7 @@
+{
+
+"structure" :{"codelists" :{"codelist" :[
+{"agencyid" :"NOMIS","id" :"CL_1_1_GEOGRAPHY","code" :[
+{"annotations" :{"annotation" :[
+{"annotationtext" :"local authorities: district / unitary (as of April 2023)","annotationtitle" :"TypeName"},{"annotationtext" :424,"annotationtitle" :"TypeCode"},{"annotationtext" :"E06000023","annotationtitle" :"GeogCode"}]},"parentcode" :2013265929,"description" :{"value" :"Bristol, City of","lang" :"en"},"value" :1778384919}],"name" :{"value" :"geography","lang" :"en"},"uri" :""}]},"header" :{"id" :"NM_1_1","prepared" :"2026-08-29T09:42:42Z","sender" :{"contact" :{"email" :"support@nomisweb.co.uk","name" :"Nomis","uri" :"https://www.nomisweb.co.uk"},"id" :"NOMIS"},"test" :"false"},"xmlns" :"http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message","common" :"http://www.SDMX.org/resources/SDMXML/schemas/v2_0/common","structure" :"http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure","xsi" :"http://www.w3.org/2001/XMLSchema-instance","schemalocation" :"http://sdmx.org/docs/2_0/SDMXMessage.xsd"}
+}
