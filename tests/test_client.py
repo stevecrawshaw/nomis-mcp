@@ -57,13 +57,17 @@ def test_uid_is_injected_into_every_request() -> None:
     }
 
 
-def test_anonymous_client_sends_no_uid() -> None:
+def test_anonymous_client_sends_no_uid(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("NOMIS_UID", raising=False)
+    monkeypatch.delenv("NOMIS_CONFIG_FILE", raising=False)
     client = NomisClient(uid=None)
     assert "uid" not in client._params({"geography": "TYPE424"})
     assert client.authenticated is False
 
 
-def test_empty_parameters_are_dropped() -> None:
+def test_empty_parameters_are_dropped(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("NOMIS_UID", raising=False)
+    monkeypatch.delenv("NOMIS_CONFIG_FILE", raising=False)
     client = NomisClient(uid=None)
     assert client._params({"sex": "", "item": None, "measures": "20100"}) == {
         "measures": "20100"

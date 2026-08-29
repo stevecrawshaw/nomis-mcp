@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "nomis": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/absolute/path/to/nomis-mcp",
+        "python",
+        "-m",
+        "nomis_mcp.server"
+      ],
+      "env": {
+        "NOMIS_UID": "0x0000000000000000000000000000000000000000",
+        "NOMIS_OUTPUT_DIR": "~/nomis-downloads"
+      }
+    }
+  }
+}

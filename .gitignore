@@ -14,3 +14,6 @@ wheels/
 
 # Downloads
 nomis-downloads/
+
+# Local MCP registration (contains the API key)
+.mcp.json
