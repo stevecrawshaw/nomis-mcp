@@ -27,7 +27,7 @@ dimensions of one, resolve codes, fetch.
 ### 1. Install the server
 
 ```bash
-git clone <this repo> ~/projects/nomis-mcp
+git clone https://github.com/stevecrawshaw/nomis-mcp.git ~/projects/nomis-mcp
 cd ~/projects/nomis-mcp
 uv sync
 ```
@@ -194,5 +194,9 @@ Exploratory querying inside Claude. The `nomisdata` R package remains the
 analysis path; `fetch_data_to_file` and the generated R script are the handover
 points. Not implemented: jsonstat output, spatial/KML fetch (1,000-cell cap),
 response caching.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
 
 Last reviewed: 2026-08-29

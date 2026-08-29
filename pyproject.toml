@@ -1,7 +1,7 @@
 [project]
 name = "nomis-mcp"
 version = "0.1.0"
-description = "Add your description here"
+description = "MCP server and Claude skill for querying the NOMIS ONS labour market and census API"
 readme = "README.md"
 authors = [
     { name = "Steve Crawshaw", email = "murrayjarvis@gmail.com" }
