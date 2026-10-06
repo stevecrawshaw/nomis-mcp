@@ -180,7 +180,7 @@ empty list. The skill treats that error as "no results", not "bad query".
 ## Development
 
 ```bash
-uv run pytest        # 20 tests, fixtures captured from the live API 2026-08-29
+uv run pytest        # 21 tests, fixtures captured from the live API 2026-08-29
 uv run ruff check src tests
 uv run mypy src
 ```

@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 
+import httpx
 import pytest
+import respx
 
-from nomis_mcp.client import NomisClient, load_uid, redact
+from nomis_mcp.client import BASE_URL, NomisClient, load_uid, redact
 
 FAKE_UID = "0xdeadbeefcafe"
 
@@ -97,3 +100,25 @@ def test_load_uid_reads_quoted_hex_unchanged(
     monkeypatch.delenv("NOMIS_UID", raising=False)
     monkeypatch.setenv("NOMIS_CONFIG_FILE", str(config))
     assert load_uid() == "0x1a2b3c"
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_request_logging_does_not_expose_uid(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """httpx logs every request URL at INFO, uid included.
+
+    The server logs to stderr at INFO, and Claude Code keeps MCP stderr in its
+    log files, so the httpx logger must stay above INFO.
+    """
+    import nomis_mcp.server  # noqa: F401  applies the server's logging config
+
+    respx.get(url__startswith=BASE_URL).mock(
+        return_value=httpx.Response(200, json={"ok": True})
+    )
+    caplog.set_level(logging.INFO)
+    client = NomisClient(uid=FAKE_UID)
+    await client.get_json("dataset/NM_1_1.def.sdmx.json")
+    await client.aclose()
+    assert FAKE_UID not in caplog.text

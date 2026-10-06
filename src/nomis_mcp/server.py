@@ -25,6 +25,8 @@ from .client import ANONYMOUS_CELL_LIMIT, NomisClient, NomisError
 from .parse import parse_codelist, parse_data_csv, parse_dataset_search, parse_overview
 
 logging.basicConfig(stream=sys.stderr, level=logging.INFO)
+# httpx logs each request URL at INFO, and the URL carries the uid.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger("nomis_mcp")
 
 MAX_RECORD_LIMIT = 5_000
